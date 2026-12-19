@@ -1,0 +1,8 @@
+{
+  "remoto": "origin",
+  "ramaProduccion": "main",
+  "ramaDesarrollo": "dev",
+  "urlDev": "",
+  "urlProd": "",
+  "permitirCommitEnProtegidas": false
+}

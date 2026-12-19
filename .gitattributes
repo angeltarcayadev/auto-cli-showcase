@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ps1 text eol=lf
+# Lo personal no sale en el repo público (auto --exportar-publico)
+personal/ export-ignore
+.auto/ export-ignore
+*.cmd text eol=crlf

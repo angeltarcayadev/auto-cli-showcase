@@ -1,0 +1,143 @@
+{
+  "$schema": "https://raw.githubusercontent.com/JanDeDobbeleer/oh-my-posh/main/themes/schema.json",
+  "blocks": [
+    {
+      "alignment": "left",
+      "segments": [
+        {
+          "background": "#232a38",
+          "foreground": "#d7dae0",
+          "leading_diamond": "\ue0b2",
+          "options": {
+            "macos": "\uf179 ",
+            "ubuntu": "\uf31b ",
+            "windows": "\ue62a "
+          },
+          "style": "diamond",
+          "template": " {{ if .WSL }}WSL at {{ end }}{{.Icon}}",
+          "trailing_diamond": "<transparent,#232a38>\ue0b2</>",
+          "type": "os"
+        },
+        {
+          "background": "#ff3b3b",
+          "foreground": "#0d0f12",
+          "leading_diamond": "\ue0b2",
+          "options": {
+            "time_format": "15:04:05"
+          },
+          "style": "diamond",
+          "template": " \uf017 <b>{{ .CurrentDate | date .Format }}</b> ",
+          "trailing_diamond": "<transparent,#ff3b3b>\ue0b2</>",
+          "type": "time"
+        },
+        {
+          "background": "#c62828",
+          "foreground": "#ffffff",
+          "leading_diamond": "\ue0b2",
+          "style": "diamond",
+          "template": "\ue266 CPU: {{ round .PhysicalPercentUsed .Precision }}% | ",
+          "type": "sysinfo"
+        },
+        {
+          "background": "#c62828",
+          "foreground": "#ffffff",
+          "style": "diamond",
+          "template": "RAM: {{ (div ((sub .PhysicalTotalMemory .PhysicalAvailableMemory)|float64) 1073741824.0) }}/{{ (div .PhysicalTotalMemory 1073741824.0) }}GB \ue266 ",
+          "trailing_diamond": "<transparent,#c62828>\ue0b2</>",
+          "type": "sysinfo"
+        },
+        {
+          "background": "#232a38",
+          "foreground": "#8a91a0",
+          "leading_diamond": "\ue0b2",
+          "options": {
+            "style": "roundrock",
+            "threshold": 0
+          },
+          "style": "diamond",
+          "template": " {{ .FormattedMs }} ",
+          "trailing_diamond": "\ue0b0",
+          "type": "executiontime"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "right",
+      "segments": [
+        {
+          "background": "#232a38",
+          "foreground": "#d7dae0",
+          "leading_diamond": "\ue0b2",
+          "options": {
+            "fetch_package_manager": true,
+            "npm_icon": " <#ff3b3b>\ue5fa</> ",
+            "yarn_icon": " <#60a5fa>\ue6a7</>"
+          },
+          "style": "diamond",
+          "template": "\ue718 {{ if .PackageManagerIcon }}{{ .PackageManagerIcon }} {{ end }}{{ .Full }}",
+          "trailing_diamond": "<transparent,#232a38>\ue0b2</>",
+          "type": "node"
+        },
+        {
+          "background": "#c084fc",
+          "foreground": "#0d0f12",
+          "leading_diamond": "\ue0b2",
+          "options": {
+            "branch_icon": "\ue725 "
+          },
+          "style": "diamond",
+          "template": " {{ .UpstreamIcon }}{{ .HEAD }}{{if .BranchStatus }} {{ .BranchStatus }}{{ end }}{{ if .Working.Changed }} \uf044 {{ .Working.String }}{{ end }}{{ if and (.Working.Changed) (.Staging.Changed) }} |{{ end }}{{ if .Staging.Changed }} \uf046 {{ .Staging.String }}{{ end }}{{ if gt .StashCount 0 }} \ueb4b {{ .StashCount }}{{ end }} ",
+          "trailing_diamond": "\ue0b0",
+          "type": "git"
+        }
+      ],
+      "type": "prompt"
+    },
+    {
+      "alignment": "left",
+      "newline": true,
+      "segments": [
+        {
+          "type": "text",
+          "style": "diamond",
+          "background": "#ff3b3b",
+          "foreground": "#0d0f12",
+          "trailing_diamond": "\ue0b0",
+          "template": " <b>ANGEL</b> "
+        },
+        {
+          "foreground": "#60a5fa",
+          "options": {
+            "folder_icon": "\uf07b",
+            "home_icon": "home",
+            "style": "agnoster_full"
+          },
+          "style": "diamond",
+          "template": " \ue5ff {{ .Path }} ",
+          "type": "path"
+        },
+        {
+          "foreground": "#4ade80",
+          "foreground_templates": [
+            "{{ if gt .Code 0 }}#ff3b3b{{ end }}"
+          ],
+          "options": {
+            "always_enabled": true
+          },
+          "style": "plain",
+          "template": " \ueb05 ",
+          "type": "status"
+        }
+      ],
+      "type": "prompt"
+    }
+  ],
+  "console_title_template": "{{ .Folder }}",
+  "transient_prompt": {
+    "background": "transparent",
+    "foreground": "#ff3b3b",
+    "template": "\ue285 "
+  },
+  "version": 4
+}
