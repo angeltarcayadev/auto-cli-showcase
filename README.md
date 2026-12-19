@@ -89,7 +89,7 @@ Hay un repo **privado** (completo, con `personal/`) y uno **público** (copia li
 
 ## Diseño de terminal
 
-Prompt de oh-my-posh con hora, y banner "Angel Tarcaya" sólido en rojo. Ver [docs/DISENO.md](docs/DISENO.md).
+Prompt de oh-my-posh con hora, y banner "Angel Tarcaya" en rojo. Ver [docs/DISENO.md](docs/DISENO.md).
 
 ## Pruebas
 
